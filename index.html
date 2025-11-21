@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengkel Karya Skima - UPJ SMK Negeri 3 Madiun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0b0b0b 0%, #0af 50%, #7b3ff2 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 11, 11, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #0af;
+            box-shadow: 0 0 20px #7b3ff2;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            color: #0af;
+            text-shadow: 0 0 10px #0af;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        nav a:hover {
+            color: #7b3ff2;
+            text-shadow: 0 0 10px #7b3ff2;
+        }
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://via.placeholder.com/1920x1080?text=Gedung+SMK+Negeri+3+Madiun') no-repeat center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 170, 255, 0.5), rgba(123, 63, 242, 0.5));
+            z-index: 1;
+        }
+        #hero .content {
+            z-index: 2;
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+        #hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px #0af;
+        }
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 10px #7b3ff2;
+        }
+        .cta-btn {
+            background: linear-gradient(45deg, #0af, #7b3ff2);
+            border: none;
+            padding: 1rem 2rem;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 20px #0af;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #7b3ff2;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #products {
+            padding: 5rem 2rem;
+            background: #0b0b0b;
+        }
+        #products h2 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px #0af;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: rgba(11, 11, 11, 0.8);
+            border: 1px solid #0af;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 0 20px #7b3ff2;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px #0af;
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        .product-card video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        .product-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-card p {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .detail-btn {
+            background: #7b3ff2;
+            border: none;
+            padding: 0.5rem 1rem;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .detail-btn:hover {
+            background: #0af;
+        }
+        #profile {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #0b0b0b, #7b3ff2);
+            text-align: center;
+        }
+        #profile h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px #0af;
+        }
+        #profile p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        #profile .icon {
+            width: 50px;
+            height: 50px;
+            fill: #0af;
+            margin: 1rem;
+        }
+        #gallery {
+            padding: 5rem 2rem;
+            background: #0b0b0b;
+        }
+        #gallery h2 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px #7b3ff2;
+        }
+        .gallery-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 1rem;
+        }
+        .gallery-item {
+            min-width: 300px;
+            height: 200px;
+            background: url('https://via.placeholder.com/300x200?text=Gallery+Item') no-repeat center/cover;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #0af;
+            transition: box-shadow 0.3s;
+        }
+        .gallery-item:hover {
+            box-shadow: 0 0 40px #7b3ff2;
+        }
+        #contact {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #0b0b0b, #0af);
+        }
+        #contact h2 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px #7b3ff2;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-form input, .contact-form textarea {
+            padding: 1rem;
+            border: 1px solid #0af;
+            border-radius: 5px;
+            background: rgba(11, 11, 11, 0.8);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+        .contact-form button {
+            background: #7b3ff2;
+            border: none;
+            padding: 1rem;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .contact-form button:hover {
+            background: #0af;
+        }
+        .contact-info {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        .map {
+            width: 100%;
+            height: 300px;
+            background: url('https://via.placeholder.com/600x300?text=Map+Embed') no-repeat center/cover;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        footer {
+            background: #0b0b0b;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #0af;
+        }
+        footer p {
+            font-family: 'Montserrat', sans-serif;
+        }
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+		
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Bengkel Karya Skima</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="profil.html">Profil Sekolah</a></li>
+                <li><a href="#products">Produk</a></li>
+                <!--<li><a href="#gallery">Galeri</a></li>-->
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="content">
+            <h1>Produk Unggulan Unit Produksi dan Jasa (UPJ) SMK Negeri 3 Madiun</h1>
+            <p>“Inovasi siswa dalam karya nyata berbasis keahlian industri.”</p>
+            <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Lihat Produk</button>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2>Daftar Produk</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="gambar/gb01.jpeg" alt="Skima Hand Cream">
+                <video controls>
+                    <source src="video/cream.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Hand Cream</h3>
+                <p>Krim tangan berkualitas tinggi untuk kulit lembut dan terhidrasi.</p>
+                <button class="detail-btn" onclick="location.href='handcream.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb02.jpeg" alt="Skima Scrub">
+                <video controls>
+                    <source src="video/scrub.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Scrub</h3>
+                <p>Scrub wajah yang efektif untuk eksfoliasi kulit.</p>
+                <button class="detail-btn" onclick="location.href='scrub.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb03.jpeg" alt="Skima Soap Fresh">
+                <video controls>
+                    <source src="video/skima soap milk.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Soap Fresh</h3>
+                <p>Sabun segar untuk kebersihan sehari-hari.</p>
+                <button class="detail-btn" onclick="location.href='soap1.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb04.jpeg" alt="Skima Lip Balm">
+                <video controls>
+                    <source src="video/lip balm.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Lip Balm</h3>
+                <p>Lip balm yang melembapkan bibir kering.</p>
+                <button class="detail-btn" onclick="location.href='lipbalm.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb05.jpeg" alt="Skima Moisturizing">
+                <video controls>
+                    <source src="video/moisturizer.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Moisturizing</h3>
+                <p>Lotion pelembap untuk kulit sehat.</p>
+                <button class="detail-btn" onclick="location.href='moisturizing.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb06.jpeg" alt="Skima Pewangi Pakaian">
+                <video controls>
+                    <source src="video/pewangi pakaian.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Pewangi Pakaian</h3>
+                <p>Pewangi pakaian dengan aroma tahan lama.</p>
+                <button class="detail-btn" onclick="location.href='pewangipakaian.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb07.jpeg" alt="Skima Clean Floor">
+                <video controls>
+                    <source src="video/skima clean.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Clean Floor</h3>
+                <p>Pembersih lantai yang efektif dan aman.</p>
+                <button class="detail-btn" onclick="location.href='cleanfloor.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb08.jpeg" alt="Skima Clean Sabun Cuci Piring">
+                <video controls>
+                    <source src="video/cuci piring.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Clean Sabun Cuci Piring</h3>
+                <p>Sabun cuci piring yang kuat dan ramah lingkungan.</p>
+                <button class="detail-btn" onclick="location.href='sabuncucipiring.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb09.jpeg" alt="Skima Pomade">
+                <video controls>
+                    <source src="video/pomade.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Pomade</h3>
+                <p>Pomade rambut untuk gaya klasik.</p>
+                <button class="detail-btn" onclick="location.href='pomade.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb10.jpeg" alt="Skima Diffuser">
+                <video controls>
+                    <source src="video/diffuser.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Diffuser</h3>
+                <p>Diffuser aroma untuk ruangan segar.</p>
+                <button class="detail-btn" onclick="location.href='diffuser.html'">Detail Produk</button>
+            </div>
+            <div class="product-card">
+                <img src="gambar/gb11.jpeg" alt="Skima Parfum">
+                <video controls>
+                    <source src="video/parfum.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Parfum</h3>
+                <p>Parfum beraroma wangi yang tahan lama.</p>
+                <button class="detail-btn" onclick="location.href='parfum.html'">Detail Produk</button>
+            </div>
+			<div class="product-card">
+                <img src="gambar/gb12.jpeg" alt="Skima Wonder Ink">
+                <video controls>
+                    <source src="video/tinta ink.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Wonder Ink</h3>
+                <p>Tinta yang lebih tebal dan tidak mudah kering.</p>
+                <button class="detail-btn" onclick="location.href='wonderink.html'">Detail Produk</button>
+            </div>
+			<div class="product-card">
+                <img src="gambar/gb13.jpeg" alt="Skima Air Aki">
+                <video controls>
+                    <source src="video/air aki.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Air Aki</h3>
+                <p>Air aki yang aman dan merawat plat dalam aki.</p>
+                <button class="detail-btn" onclick="location.href='airaki.html'">Detail Produk</button>
+            </div>
+			<div class="product-card">
+                <img src="gambar/gb14.jpeg" alt="Skima Air Mineral">
+                <video controls>
+                    <source src="video/air mineral.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Air Mineral</h3>
+                <p>Air minum dari sumber mata air pegunungan.</p>
+                <button class="detail-btn" onclick="location.href='airmineral.html'">Detail Produk</button>
+            </div>
+			<div class="product-card">
+                <img src="gambar/gb15.jpeg" alt="Skima Ekstrak Jahe">
+                <video controls>
+                    <source src="video/ekstrak jahe.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3>Skima Ekstrak Jahe</h3>
+                <p>Ekstrak jahe yang sehat dan menghangatkan tubuh.</p>
+                <button class="detail-btn" onclick="location.href='ekstrakjahe.html'">Detail Produk</button>
+            </div>
+		</div>
+	</section>
+	 <!-- Section Kontak -->
+    <section id="contact">
+        <div class="contact-info">
+            <div class="info">
+                <h2>Kontak Kami</h2>
+                <p>Email: Smkn3_madiun@yahoo.co.id</p>
+                <p>Nomor Telepon: 0351-457359</p>
+                <p>Alamat: Jl. Mayjen Panjaitan 20 A, Madiun</p>
+            </div>
+            
+            <div class="map">
+                <p><a href="https://maps.app.goo.gl/Q3Dsb6Z2mBTLSzABA">Lokasi</a></p> 
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="Footer">
+        <p>&copy; 2025 BengkelKaryaSkima.com – UPJ SMK Negeri 3 Madiun</p>
+    </footer>
+
+    <!-- JavaScript untuk animasi dan interaktivitas -->
+    <script>
+    // Smooth scrolling untuk navbar
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+
+            // Jika link adalah anchor (#), lakukan scroll
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+            // Jika bukan anchor (#), biarkan berjalan normal (misalnya profil.html)
+        });
+    });
+
+    // Animasi fade-in saat scroll (Intersection Observer)
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animationPlayState = 'running';
+            }
+        });
+    });
+
+    document.querySelectorAll('section:not(#hero)').forEach(section => {
+        observer.observe(section);
+    });
+	</script>
+	
+	
+</body>
+</html>
